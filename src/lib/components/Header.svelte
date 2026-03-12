@@ -51,12 +51,21 @@
 		font-family: var(--font-serif);
 		font-size: 1.25rem;
 		color: var(--color-primary);
+		white-space: nowrap;
 	}
 
 	.nav {
 		display: flex;
 		align-items: center;
 		gap: var(--space-21);
+	}
+
+	@media (max-width: 400px) {
+		.logo { gap: var(--space-5); }
+		.logo-spiral { width: 28px; height: 28px; }
+		.logo-text { font-size: 1.05rem; }
+		.nav { gap: var(--space-13); }
+		.nav a:not(.logo) { font-size: 0.8125rem; }
 	}
 
 	.nav a:not(.logo) {
