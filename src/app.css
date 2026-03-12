@@ -1,0 +1,258 @@
+/* Nine Star Ki — Design System
+   "Sage & Amber" palette with Fibonacci spiral motif
+   Fibonacci sequence: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89
+   Used for spacing, sizing, and golden ratio proportions */
+
+:root {
+	/* Colors — Light mode */
+	--color-primary: #1C1917;
+	--color-secondary: #78716C;
+	--color-accent: #7C8B6F;
+	--color-accent-light: #F0F4EC;
+	--color-background: #FAFAF8;
+	--color-surface: #F5F3EF;
+	--color-error: #C2410C;
+	--color-text: #1C1917;
+	--color-text-secondary: #78716C;
+	--color-border: #E7E5E0;
+	--color-success: #6A994E;
+	--color-warning: #D4A03C;
+
+	/* Star colors */
+	--star-1: #9B59B6;
+	--star-2: #E74C3C;
+	--star-3: #F39C12;
+	--star-4: #16A085;
+	--star-5: #2980B9;
+	--star-6: #27AE60;
+	--star-7: #8E44AD;
+	--star-8: #C0392B;
+	--star-9: #D35400;
+
+	/* Season colors */
+	--season-winter: #3B82F6;
+	--season-early-spring: #A3E635;
+	--season-spring: #10B981;
+	--season-late-spring: #34D399;
+	--season-summer: #F59E0B;
+	--season-high-summer: #EF4444;
+	--season-late-summer: #D97706;
+	--season-autumn: #DC2626;
+	--season-late-autumn: #7C2D12;
+
+	/* Fibonacci spacing scale (px) */
+	--space-1: 1px;
+	--space-2: 2px;
+	--space-3: 3px;
+	--space-5: 5px;
+	--space-8: 8px;
+	--space-13: 13px;
+	--space-21: 21px;
+	--space-34: 34px;
+	--space-55: 55px;
+	--space-89: 89px;
+
+	/* Typography */
+	--font-serif: 'DM Serif Display', Georgia, serif;
+	--font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+	/* Fibonacci-based border radius */
+	--radius-sm: 5px;
+	--radius-md: 8px;
+	--radius-lg: 13px;
+	--radius-xl: 21px;
+	--radius-full: 9999px;
+
+	/* Shadows */
+	--shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.04);
+	--shadow-md: 0 4px 12px rgba(28, 25, 23, 0.06);
+	--shadow-lg: 0 8px 24px rgba(28, 25, 23, 0.08);
+
+	/* Golden ratio */
+	--phi: 1.618;
+
+	/* Layout */
+	--max-width: 640px;
+	--header-height: 55px;
+}
+
+[data-theme="dark"] {
+	--color-primary: #F5F3EF;
+	--color-secondary: #A8A29E;
+	--color-accent: #9AAB8A;
+	--color-accent-light: #2D3A28;
+	--color-background: #1C1917;
+	--color-surface: #292524;
+	--color-error: #FB923C;
+	--color-text: #F5F3EF;
+	--color-text-secondary: #A8A29E;
+	--color-border: #44403C;
+	--color-success: #86EFAC;
+	--color-warning: #FCD34D;
+
+	--star-1: #9F7AEA;
+	--star-2: #F687B3;
+	--star-3: #FB923C;
+	--star-4: #38B2AC;
+	--star-5: #63B3ED;
+	--star-6: #48BB78;
+	--star-7: #ED8936;
+	--star-8: #ED64A6;
+	--star-9: #4299E1;
+
+	--season-winter: #60A5FA;
+	--season-early-spring: #BEF264;
+	--season-spring: #34D399;
+	--season-late-spring: #6EE7B7;
+	--season-summer: #FBBF24;
+	--season-high-summer: #F87171;
+	--season-late-summer: #F59E0B;
+	--season-autumn: #F87171;
+	--season-late-autumn: #DC2626;
+
+	--shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+	--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+	--shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: 16px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: var(--font-sans);
+	background-color: var(--color-background);
+	color: var(--color-text);
+	line-height: 1.618; /* Golden ratio line height */
+	min-height: 100dvh;
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Typography — Fibonacci-scaled */
+h1, .h1 {
+	font-family: var(--font-serif);
+	font-size: 2rem;
+	line-height: 1.25;
+	color: var(--color-primary);
+	letter-spacing: -0.02em;
+}
+
+h2, .h2 {
+	font-family: var(--font-serif);
+	font-size: 1.5rem;
+	line-height: 1.333;
+	color: var(--color-primary);
+}
+
+h3, .h3 {
+	font-family: var(--font-sans);
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--color-primary);
+}
+
+h4, .h4 {
+	font-family: var(--font-sans);
+	font-size: 1.125rem;
+	font-weight: 500;
+	line-height: 1.444;
+	color: var(--color-primary);
+}
+
+p {
+	color: var(--color-text);
+	line-height: 1.618;
+}
+
+a {
+	color: var(--color-accent);
+	text-decoration: none;
+	transition: opacity 0.2s;
+}
+
+a:hover {
+	opacity: 0.8;
+}
+
+/* Utility classes */
+.container {
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: 0 var(--space-21);
+}
+
+.text-secondary {
+	color: var(--color-text-secondary);
+}
+
+.text-center {
+	text-align: center;
+}
+
+/* Fibonacci spiral decorative element */
+.fibonacci-spiral {
+	position: relative;
+	width: 89px;
+	height: 55px;
+}
+
+.fibonacci-spiral::before {
+	content: '';
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	border: 2px solid var(--color-accent);
+	border-radius: 0 0 100% 0;
+	opacity: 0.3;
+}
+
+/* Page transitions */
+.page-enter {
+	animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+/* Selection */
+::selection {
+	background-color: var(--color-accent);
+	color: white;
+}
+
+/* Focus styles */
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+	border-radius: var(--radius-sm);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+	width: 8px;
+}
+::-webkit-scrollbar-track {
+	background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+	background: var(--color-border);
+	border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-secondary);
+}
