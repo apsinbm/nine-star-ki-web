@@ -20,7 +20,7 @@
 	</Card>
 	<Card>
 		<h3>Contact</h3>
-		<p>For questions about this policy, please visit <a href="https://www.makespaceformore.com" target="_blank" rel="noopener">makespaceformore.com</a>.</p>
+		<p>For questions please visit <a href="https://www.makespaceformore.com" target="_blank" rel="noopener">makespaceformore.com</a>.</p>
 	</Card>
 </div>
 
